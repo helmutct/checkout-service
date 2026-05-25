@@ -1,0 +1,24 @@
+# Default profile runs the service alone with SQLite — `docker compose up`.
+#
+# To run with Postgres instead, uncomment the `db` service below and set:
+#   DATABASE_URL=postgresql+psycopg://checkout:checkout@db:5432/checkout
+# in the environment (see .env.example).
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-sqlite:///./checkout.db}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-please}
+      JWT_EXPIRY_MINUTES: ${JWT_EXPIRY_MINUTES:-60}
+
+  # db:
+  #   image: postgres:16
+  #   environment:
+  #     POSTGRES_USER: checkout
+  #     POSTGRES_PASSWORD: checkout
+  #     POSTGRES_DB: checkout
+  #   ports:
+  #     - "5432:5432"
